@@ -7,4 +7,5 @@ export interface ISessionCookieOptions {
   httpOnly: boolean
   secure: boolean
   path: string
+  sameSite: 'lax' | 'strict' | 'none'
 }

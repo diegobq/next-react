@@ -1,1 +1,6 @@
-export { getAvailableTxs, getTransaction, saveTx } from './transaction'
+export {
+  getAvailableTxs,
+  getTransaction,
+  saveTx,
+  softDeleteTx,
+} from './transaction'

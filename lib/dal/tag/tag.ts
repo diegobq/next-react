@@ -5,7 +5,7 @@ import { TagProps } from '@/app/(home)/tag/actions/types'
 import { firestore } from '@/lib/firebaseAdmin'
 
 import { GET_AVAILABLE_TAGS_TAG } from '../tags'
-import { GetTag, SaveType, TagDBProps, TransformType } from './types'
+import { DeleteTag, GetTag, SaveType, TagDBProps, TransformType } from './types'
 
 const collectionName = 'tag'
 
@@ -23,6 +23,8 @@ export const saveTag: SaveType = async (data, uid) => {
     const currentData = doc.data() as TagDBProps
 
     if (!currentData) return
+
+    if (currentData.uid?.path !== `users/${uid}`) return
 
     await doc.ref.set(
       {
@@ -56,7 +58,7 @@ const transform: TransformType = ({ title, total, date }, id) => ({
   date: date?.toDate().toISOString().split('T')[0],
 })
 
-export const getTag: GetTag = async (id) => {
+export const getTag: GetTag = async (id, uid) => {
   const doc = await firestore.collection(collectionName).doc(id).get()
 
   if (!doc.exists) return
@@ -65,7 +67,25 @@ export const getTag: GetTag = async (id) => {
 
   if (!transaction) return
 
+  if (transaction.uid?.path !== `users/${uid}`) return
+
   return transform(transaction, id)
+}
+
+export const deleteTag: DeleteTag = async (id, uid) => {
+  const doc = await firestore.collection(collectionName).doc(id).get()
+
+  if (!doc.exists) return
+
+  const data = doc.data() as TagDBProps
+
+  if (!data) return
+
+  if (data.uid?.path !== `users/${uid}`) return
+
+  await doc.ref.delete()
+
+  return transform(data, id)
 }
 
 export const getAvailableTags = async (uid: string): Promise<TagProps[]> => {

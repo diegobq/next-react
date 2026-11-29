@@ -36,7 +36,7 @@ export default function TxForm(params: TxFormProps) {
     }
 
     setIsRemoving(true)
-    const { success } = await remove(form)
+    const { success } = await remove(form.id)
     if (success === false) {
       toast.error('Failed to remove transaction.')
     }

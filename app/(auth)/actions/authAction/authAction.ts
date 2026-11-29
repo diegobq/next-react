@@ -15,6 +15,7 @@ const getSessionCookieOptions = (): ISessionCookieOptions => ({
   httpOnly: true,
   secure: true,
   path: '/',
+  sameSite: 'lax',
 })
 
 async function saveSessionCookie(value: string): Promise<boolean> {

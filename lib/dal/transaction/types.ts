@@ -1,9 +1,10 @@
-import { Timestamp } from 'firebase-admin/firestore'
-
 import {
-  StatusType,
-  TransactionProps,
-} from '@/app/(home)/transaction/actions/types'
+  DocumentData,
+  DocumentReference,
+  Timestamp,
+} from 'firebase-admin/firestore'
+
+import { TransactionProps } from '@/app/(home)/transaction/actions/types'
 import { TxTypes } from '@/app/(home)/transaction/constants'
 
 import { DBProps } from '../types'
@@ -13,17 +14,22 @@ export type TypeTransaction = (typeof TxTypes)[keyof typeof TxTypes]
 export interface TransactionDBProps
   extends Omit<TransactionProps, 'id' | 'date'>, DBProps {
   date: Timestamp
-  uid: string
+  uid: DocumentReference<DocumentData>
 }
 
 export type SaveTxType = (
   tx: TransactionProps,
-  uid: string,
-  status?: StatusType
+  uid: string
 ) => Promise<TransactionProps | undefined>
 
 export type GetTransaction = (
-  id: string
+  id: string,
+  uid: string
+) => Promise<TransactionProps | undefined>
+
+export type SoftDeleteTx = (
+  id: string,
+  uid: string
 ) => Promise<TransactionProps | undefined>
 
 export type GetAvailableTxs = ({

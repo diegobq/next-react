@@ -9,13 +9,14 @@ import {
   GetAvailableTxs,
   GetTransaction,
   SaveTxType,
+  SoftDeleteTx,
   TransactionDBProps,
   TransformTxType,
 } from './types'
 
 const collectionName = 'transaction'
 
-export const saveTx: SaveTxType = async (tx, uid, status) => {
+export const saveTx: SaveTxType = async (tx, uid) => {
   const { id } = tx
   const now = new Date()
   const userRef = firestore.doc(`users/${uid}`)
@@ -30,11 +31,13 @@ export const saveTx: SaveTxType = async (tx, uid, status) => {
 
     if (!data) return
 
+    if (data.uid?.path !== `users/${uid}`) return
+
     await doc.ref.set(
       {
-        ...(tx || data),
-        status: status || tx.status,
-        date: tx ? Timestamp.fromDate(new Date(tx.date)) : data.date,
+        ...tx,
+        status: tx.status,
+        date: Timestamp.fromDate(new Date(tx.date)),
         createdAt: data.createdAt,
         updatedAt: now,
         uid: userRef,
@@ -70,7 +73,7 @@ const transformTx: TransformTxType = (tx, id) => ({
   date: tx.date?.toDate().toISOString().split('T')[0],
 })
 
-export const getTransaction: GetTransaction = async (id) => {
+export const getTransaction: GetTransaction = async (id, uid) => {
   const doc = await firestore.collection(collectionName).doc(id).get()
 
   if (!doc.exists) return
@@ -79,7 +82,28 @@ export const getTransaction: GetTransaction = async (id) => {
 
   if (!transaction) return
 
+  if (transaction.uid?.path !== `users/${uid}`) return
+
   return transformTx(transaction, id)
+}
+
+export const softDeleteTx: SoftDeleteTx = async (id, uid) => {
+  const doc = await firestore.collection(collectionName).doc(id).get()
+
+  if (!doc.exists) return
+
+  const data = doc.data() as TransactionDBProps
+
+  if (!data) return
+
+  if (data.uid?.path !== `users/${uid}`) return
+
+  await doc.ref.set(
+    { status: 'deleted', updatedAt: new Date() },
+    { merge: true }
+  )
+
+  return transformTx(data, id)
 }
 
 export const getAvailableTxs: GetAvailableTxs = async ({ uid }) => {

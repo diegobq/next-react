@@ -7,20 +7,24 @@ import { getAuthenticatedUserServer } from '@/app/(auth)/actions/authAction'
 import { TRANSACTION_PAGE } from '@/app/(auth)/constants'
 import { ActionResponse } from '@/app/types'
 import { GET_AVAILABLE_TXS_TAG } from '@/lib/dal/tags'
-import { getAvailableTxs, getTransaction, saveTx } from '@/lib/dal/transaction'
+import {
+  getAvailableTxs,
+  getTransaction,
+  saveTx,
+  softDeleteTx,
+} from '@/lib/dal/transaction'
 
 import { TransactionSchema } from './schema'
-import { StatusType, TransactionProps } from './types'
+import { TransactionProps } from './types'
 
 async function update(
   tx: TransactionProps,
-  uid: string,
-  status?: StatusType
+  uid: string
 ): Promise<ActionResponse<TransactionProps>> {
   const { period } = tx
 
   try {
-    const data = await saveTx(tx, uid, status)
+    const data = await saveTx(tx, uid)
     if (!data) {
       return {
         success: false,
@@ -70,18 +74,41 @@ export async function save(
   return update(tx, uid)
 }
 
-export async function remove(
-  tx: TransactionProps
-): Promise<ActionResponse<TransactionProps>> {
+export async function remove({
+  id,
+  period,
+}: {
+  id: string
+  period: number
+}): Promise<ActionResponse<TransactionProps>> {
   const { uid } = await getAuthenticatedUserServer()
 
-  return update(tx, uid, 'deleted')
+  try {
+    const data = await softDeleteTx(id, uid)
+    if (!data) {
+      return {
+        success: false,
+        message: 'An error occurred while deleting the transaction',
+        error: 'Failed to delete transaction',
+      }
+    }
+  } catch (error) {
+    console.error('Transaction delete error:', error)
+    return {
+      success: false,
+      message: 'Unexpected error occurred while deleting the transaction',
+      error: 'Failed to delete transaction',
+    }
+  }
+
+  revalidateTag(GET_AVAILABLE_TXS_TAG, { expire: 0 })
+  redirect(`${TRANSACTION_PAGE}?period=${period}`)
 }
 
 export async function get(
   id: string
 ): Promise<ActionResponse<TransactionProps>> {
-  await getAuthenticatedUserServer()
+  const { uid } = await getAuthenticatedUserServer()
   try {
     if (!id) {
       return {
@@ -90,7 +117,7 @@ export async function get(
       }
     }
 
-    const transaction = await getTransaction(id)
+    const transaction = await getTransaction(id, uid)
 
     if (!transaction) {
       return {

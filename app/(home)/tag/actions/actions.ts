@@ -6,7 +6,7 @@ import { redirect } from 'next/navigation'
 import { getAuthenticatedUserServer } from '@/app/(auth)/actions/authAction'
 import { TAG_PAGE } from '@/app/(auth)/constants'
 import { ActionResponse } from '@/app/types'
-import { getAvailableTags, getTag, saveTag } from '@/lib/dal/tag'
+import { deleteTag, getAvailableTags, getTag, saveTag } from '@/lib/dal/tag'
 import { GET_AVAILABLE_TAGS_TAG } from '@/lib/dal/tags'
 
 import { TagSchema } from './schema'
@@ -63,14 +63,33 @@ export async function save(
   return update(tx, uid)
 }
 
-export async function remove(tx: TagProps): Promise<ActionResponse<TagProps>> {
+export async function remove(id: string): Promise<ActionResponse<TagProps>> {
   const { uid } = await getAuthenticatedUserServer()
 
-  return update(tx, uid)
+  try {
+    const data = await deleteTag(id, uid)
+    if (!data) {
+      return {
+        success: false,
+        message: 'An error occurred while deleting the tag',
+        error: 'Failed to delete tag',
+      }
+    }
+  } catch (error) {
+    console.error('Tag delete error:', error)
+    return {
+      success: false,
+      message: 'Unexpected error occurred while deleting the tag',
+      error: 'Failed to delete tag',
+    }
+  }
+
+  revalidateTag(GET_AVAILABLE_TAGS_TAG, { expire: 0 })
+  redirect(TAG_PAGE)
 }
 
 export async function get(id: string): Promise<ActionResponse<TagProps>> {
-  await getAuthenticatedUserServer()
+  const { uid } = await getAuthenticatedUserServer()
   try {
     if (!id) {
       return {
@@ -79,7 +98,7 @@ export async function get(id: string): Promise<ActionResponse<TagProps>> {
       }
     }
 
-    const transaction = await getTag(id)
+    const transaction = await getTag(id, uid)
 
     if (!transaction) {
       return {
