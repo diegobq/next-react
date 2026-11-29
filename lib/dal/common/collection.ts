@@ -1,3 +1,5 @@
+import 'server-only'
+
 import { firestore } from '@/lib/firebaseAdmin'
 
 import { SaveCollectionType } from './types'

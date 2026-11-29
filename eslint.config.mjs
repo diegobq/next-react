@@ -14,6 +14,46 @@ const compat = new FlatCompat({
   baseDirectory: __dirname,
 })
 
+// Enforce that any file importing firebase-admin also marks itself server-only,
+// so the service account secret can never leak into a client bundle.
+const requireServerOnlyRule = {
+  meta: {
+    type: 'problem',
+    docs: {
+      description: 'Require server-only guard when importing firebase-admin.',
+    },
+    messages: {
+      missing:
+        "Files importing 'firebase-admin' must also 'import \"server-only\"'.",
+    },
+    schema: [],
+  },
+  create(context) {
+    let importsFirebaseAdmin = false
+    let importsServerOnly = false
+
+    return {
+      ImportDeclaration(node) {
+        const source = String(node.source.value ?? '')
+        if (
+          source === 'firebase-admin' ||
+          source.startsWith('firebase-admin/')
+        ) {
+          importsFirebaseAdmin = true
+        }
+        if (source === 'server-only' && node.specifiers.length === 0) {
+          importsServerOnly = true
+        }
+      },
+      'Program:exit'(node) {
+        if (importsFirebaseAdmin && !importsServerOnly) {
+          context.report({ node, messageId: 'missing' })
+        }
+      },
+    }
+  },
+}
+
 const eslintConfig = [
   ...nextCoreWebVitals,
   ...nextTypescript,
@@ -61,6 +101,18 @@ const eslintConfig = [
           argsIgnorePattern: '^_',
         },
       ],
+    },
+  },
+  {
+    plugins: {
+      'server-only-guard': {
+        rules: {
+          'require-server-only': requireServerOnlyRule,
+        },
+      },
+    },
+    rules: {
+      'server-only-guard/require-server-only': 'error',
     },
   },
   {
