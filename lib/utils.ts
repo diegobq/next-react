@@ -16,6 +16,10 @@ export function isValidEmail(email: string) {
   return /\S+@\S+\.\S+/.test(email)
 }
 
+export function getErrorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error)
+}
+
 // Creates a URL-friendly slug from a string
 export function slugify(text: string) {
   return text

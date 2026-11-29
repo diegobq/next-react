@@ -8,6 +8,7 @@ import { TAG_PAGE } from '@/app/(auth)/constants'
 import { ActionResponse } from '@/app/types'
 import { deleteTag, getAvailableTags, getTag, saveTag } from '@/lib/dal/tag'
 import { GET_AVAILABLE_TAGS_TAG } from '@/lib/dal/tags'
+import { getErrorMessage } from '@/lib/utils'
 
 import { TagSchema } from './schema'
 import { TagProps } from './types'
@@ -26,7 +27,7 @@ async function update(
       }
     }
   } catch (error) {
-    console.error('Transaction save error:', error)
+    console.error('Transaction save error:', getErrorMessage(error))
     return {
       success: false,
       message: 'Unexpected error occurred while saving the transaction',
@@ -76,7 +77,7 @@ export async function remove(id: string): Promise<ActionResponse<TagProps>> {
       }
     }
   } catch (error) {
-    console.error('Tag delete error:', error)
+    console.error('Tag delete error:', getErrorMessage(error))
     return {
       success: false,
       message: 'Unexpected error occurred while deleting the tag',
@@ -114,7 +115,7 @@ export async function get(id: string): Promise<ActionResponse<TagProps>> {
       message: 'get tag',
     }
   } catch (error) {
-    console.error('get tag error:', error)
+    console.error('get tag error:', getErrorMessage(error))
     return {
       success: false,
       message: 'An error occurred while getting the tag',
@@ -133,7 +134,7 @@ export async function getAll(): Promise<ActionResponse<TagProps[]>> {
       message: 'Transactions saved',
     }))
     .catch((error) => {
-      console.error('get transactions error:', error)
+      console.error('get transactions error:', getErrorMessage(error))
       return {
         success: false,
         message: 'An error occurred while getting the transactions',

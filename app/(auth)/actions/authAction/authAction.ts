@@ -13,7 +13,7 @@ import { IAuthenticatedUser, ISessionCookieOptions } from './types'
 
 const getSessionCookieOptions = (): ISessionCookieOptions => ({
   httpOnly: true,
-  secure: true,
+  secure: process.env.NODE_ENV === 'production',
   path: '/',
   sameSite: 'lax',
 })
@@ -36,7 +36,10 @@ export async function createSessionCookie(idToken: string): Promise<boolean> {
       })
       .then(saveSessionCookie)
       .catch((error) => {
-        console.error('Create Session Cookie:', error)
+        console.error(
+          'Create Session Cookie:',
+          error instanceof Error ? error.message : error
+        )
         return false
       })
   })
@@ -50,9 +53,7 @@ export async function deleteSessionCookie(): Promise<boolean> {
   const cookiesManager = await cookies()
   cookiesManager.delete({
     name: COOKIE_SESSION_NAME,
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    path: '/',
+    ...getSessionCookieOptions(),
   })
 
   return true

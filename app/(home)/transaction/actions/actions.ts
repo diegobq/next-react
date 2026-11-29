@@ -13,6 +13,7 @@ import {
   saveTx,
   softDeleteTx,
 } from '@/lib/dal/transaction'
+import { getErrorMessage } from '@/lib/utils'
 
 import { TransactionSchema } from './schema'
 import { TransactionProps } from './types'
@@ -33,7 +34,7 @@ async function update(
       }
     }
   } catch (error) {
-    console.error('Transaction save error:', error)
+    console.error('Transaction save error:', getErrorMessage(error))
     return {
       success: false,
       message: 'Unexpected error occurred while saving the transaction',
@@ -93,7 +94,7 @@ export async function remove({
       }
     }
   } catch (error) {
-    console.error('Transaction delete error:', error)
+    console.error('Transaction delete error:', getErrorMessage(error))
     return {
       success: false,
       message: 'Unexpected error occurred while deleting the transaction',
@@ -133,7 +134,7 @@ export async function get(
       message: 'get Transaction',
     }
   } catch (error) {
-    console.error('get transaction error:', error)
+    console.error('get transaction error:', getErrorMessage(error))
     return {
       success: false,
       message: 'An error occurred while getting the transaction',

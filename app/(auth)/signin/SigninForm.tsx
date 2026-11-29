@@ -15,7 +15,7 @@ import {
   HOME_PAGE,
   REDIRECT_PAGE,
 } from '../constants'
-import { decodeRedirectPage } from '../redirectPage'
+import { getSafeRedirectPage } from '../redirectPage'
 
 const initialState: ActionResponse = {
   success: false,
@@ -46,7 +46,7 @@ export default function SigninForm() {
         const urlParams = new URLSearchParams(window.location.search)
         const redirectPage = urlParams.get(REDIRECT_PAGE)
 
-        const page = redirectPage ? decodeRedirectPage(redirectPage) : HOME_PAGE
+        const page = getSafeRedirectPage(redirectPage, HOME_PAGE)
         router.push(page)
         return {
           success: true,
