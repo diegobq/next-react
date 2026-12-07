@@ -22,7 +22,10 @@
       "protobufjs",
       "sharp",
       "unrs-resolver"
-    ]
+    ],
+    "overrides": {
+      "jose": "4.15.9"
+    }
   },
   "dependencies": {
     "firebase": "^13.4.0",
