@@ -1,6 +1,7 @@
 'use client'
 
-import { TagProps } from '../../../actions/types'
+import { TagProps } from '@/lib/domain/tag'
+
 import TagCard from './TagCard'
 
 export default function TagResults({ data }: { data: TagProps[] }) {

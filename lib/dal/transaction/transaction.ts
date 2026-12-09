@@ -3,7 +3,7 @@ import 'server-only'
 import { Timestamp } from 'firebase-admin/firestore'
 import { cacheTag } from 'next/cache'
 
-import { TransactionProps } from '@/app/(home)/transaction/actions/types'
+import { TransactionProps } from '@/lib/domain/transaction'
 import { firestore } from '@/lib/firebaseAdmin'
 
 import { GET_AVAILABLE_TXS_TAG } from '../tags'

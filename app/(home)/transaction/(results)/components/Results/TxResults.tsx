@@ -3,8 +3,8 @@
 import { useSearchParams } from 'next/navigation'
 
 import { Link } from '@/app/components/ui'
+import { TransactionProps } from '@/lib/domain/transaction'
 
-import { TransactionProps } from '../../../actions/types'
 import { TxTypes } from '../../../constants'
 import TxCard from './TxCard'
 

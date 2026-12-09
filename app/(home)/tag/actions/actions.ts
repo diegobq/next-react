@@ -8,10 +8,10 @@ import { TAG_PAGE } from '@/app/(auth)/constants'
 import { ActionResponse } from '@/app/types'
 import { deleteTag, getAvailableTags, getTag, saveTag } from '@/lib/dal/tag'
 import { GET_AVAILABLE_TAGS_TAG } from '@/lib/dal/tags'
+import { TagProps } from '@/lib/domain/tag'
 import { getErrorMessage } from '@/lib/utils'
 
 import { TagSchema } from './schema'
-import { TagProps } from './types'
 
 async function update(
   tx: TagProps,

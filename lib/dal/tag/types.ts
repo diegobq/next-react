@@ -6,7 +6,7 @@ import {
   Timestamp,
 } from 'firebase-admin/firestore'
 
-import { TagProps } from '@/app/(home)/tag/actions/types'
+import { TagProps } from '@/lib/domain/tag'
 
 import { DBProps } from '../types'
 

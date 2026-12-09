@@ -1,4 +1,4 @@
-import { TagProps } from '../../../actions/types'
+import { TagProps } from '@/lib/domain/tag'
 
 export interface TagCardProps {
   tag: TagProps

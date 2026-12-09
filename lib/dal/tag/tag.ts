@@ -3,7 +3,7 @@ import 'server-only'
 import { Timestamp } from 'firebase-admin/firestore'
 import { cacheTag } from 'next/cache'
 
-import { TagProps } from '@/app/(home)/tag/actions/types'
+import { TagProps } from '@/lib/domain/tag'
 import { firestore } from '@/lib/firebaseAdmin'
 
 import { GET_AVAILABLE_TAGS_TAG } from '../tags'

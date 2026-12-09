@@ -6,12 +6,9 @@ import {
   Timestamp,
 } from 'firebase-admin/firestore'
 
-import { TransactionProps } from '@/app/(home)/transaction/actions/types'
-import { TxTypes } from '@/app/(home)/transaction/constants'
+import { TransactionProps } from '@/lib/domain/transaction'
 
 import { DBProps } from '../types'
-
-export type TypeTransaction = (typeof TxTypes)[keyof typeof TxTypes]
 
 export interface TransactionDBProps
   extends Omit<TransactionProps, 'id' | 'date'>, DBProps {

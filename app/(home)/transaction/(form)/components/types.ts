@@ -1,4 +1,4 @@
-import { TransactionProps } from '../../actions/types'
+import { TransactionProps } from '@/lib/domain/transaction'
 
 export interface BackCtaProps {
   period: number

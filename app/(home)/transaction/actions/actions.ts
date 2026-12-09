@@ -13,10 +13,10 @@ import {
   saveTx,
   softDeleteTx,
 } from '@/lib/dal/transaction'
+import { TransactionProps } from '@/lib/domain/transaction'
 import { getErrorMessage } from '@/lib/utils'
 
 import { TransactionSchema } from './schema'
-import { TransactionProps } from './types'
 
 async function update(
   tx: TransactionProps,

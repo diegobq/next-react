@@ -1,8 +1,8 @@
 'use client'
 
 import { getCurrentDateInfo } from '@/lib/date'
+import { TagProps } from '@/lib/domain/tag'
 
-import { TagProps } from '../../actions/types'
 import { TagForm } from '../components'
 
 const { today } = getCurrentDateInfo()

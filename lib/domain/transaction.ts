@@ -1,7 +1,4 @@
-import {
-  TransactionDBProps,
-  TypeTransaction,
-} from '@/lib/dal/transaction/types'
+export type TypeTransaction = 'buy' | 'sell'
 
 export type StatusType = 'created' | 'pending' | 'deleted'
 
@@ -15,7 +12,3 @@ export interface TransactionProps {
   quantity: number
   price: number
 }
-
-export type GetTxDataFromTxDBType = (
-  params: TransactionDBProps
-) => TransactionProps

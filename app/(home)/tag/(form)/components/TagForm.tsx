@@ -5,9 +5,9 @@ import toast from 'react-hot-toast'
 
 import { Button, Form } from '@/app/components/ui'
 import { ActionResponse } from '@/app/types'
+import { TagProps } from '@/lib/domain/tag'
 
 import { remove, save } from '../../actions'
-import { TagProps } from '../../actions/types'
 import BackCta from './BackCta'
 import { fieldsConfig } from './constants'
 import { TxFormProps } from './types'
