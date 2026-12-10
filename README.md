@@ -1,5 +1,16 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Architecture
+
+The app is a pnpm workspace monorepo with a layered `lib/` (domain types → data-access layer →
+Firestore) and a dedicated [`@shareger/auth`](./packages/auth) workspace package behind a
+vendor-neutral `AuthAdapter` interface. See [`docs/architecture.md`](./docs/architecture.md) for
+the full design and dependency rules.
+
+- `@shareger/auth/server` — session-cookie management + `AuthAdapter` (Firebase impl).
+- `@shareger/auth/client` — `AuthProvider`, `useAuth`, `useRedirect`, Firebase client helpers.
+- `@shareger/auth/shared` — pure types, constants, redirect helpers.
+
 ## Getting Started
 
 First, run the development server:
