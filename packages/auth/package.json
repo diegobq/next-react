@@ -1,0 +1,22 @@
+{
+  "name": "@shareger/auth",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/server/index.ts",
+    "./client": "./src/client/index.ts",
+    "./shared": "./src/shared/index.ts"
+  },
+  "dependencies": {
+    "server-only": "^0.0.1"
+  },
+  "peerDependencies": {
+    "firebase": "^13.4.0",
+    "firebase-admin": "^14.5.1",
+    "next": "^16.4.6",
+    "react": "^19.3.1"
+  }
+}

@@ -1,19 +1,17 @@
 'use client'
 
-import { signOut } from 'firebase/auth'
+import { signOutUser, useRedirect } from '@shareger/auth/client'
 import { useCallback } from 'react'
 
 import { Button } from '@/app/components/ui'
-import { auth } from '@/lib/firebase'
 
 import { removeSession } from '../actions'
-import { useRedirect } from '../hooks'
 
 export default function SignOutButton() {
   const redirect = useRedirect()
 
   const onClick = useCallback(async () => {
-    await signOut(auth)
+    await signOutUser()
     await removeSession()
     redirect()
   }, [redirect])

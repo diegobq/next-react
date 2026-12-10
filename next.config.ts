@@ -32,6 +32,7 @@ const nextConfig: NextConfig = {
   experimental: {
     useCache: true,
   },
+  transpilePackages: ["@shareger/auth"],
   async headers() {
     return [
       {

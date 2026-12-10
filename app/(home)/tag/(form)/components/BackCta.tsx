@@ -1,5 +1,5 @@
-import { TAG_PAGE } from '@/app/(auth)/constants'
 import { Link } from '@/app/components/ui'
+import { TAG_PAGE } from '@/lib/constants'
 
 const BackCta = () => (
   <Link

@@ -1,7 +1,6 @@
 import 'server-only'
 
 import { cert, getApps, initializeApp } from 'firebase-admin/app'
-import { getAuth } from 'firebase-admin/auth'
 import { getFirestore } from 'firebase-admin/firestore'
 
 const getFirebaseAdminConfig = () => ({
@@ -17,4 +16,3 @@ if (!getApps().length) {
 }
 
 export const firestore = getFirestore()
-export const adminAuth = getAuth()

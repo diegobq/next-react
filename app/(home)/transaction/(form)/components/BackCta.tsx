@@ -1,5 +1,5 @@
-import { TRANSACTION_PAGE } from '@/app/(auth)/constants'
 import { Link } from '@/app/components/ui'
+import { TRANSACTION_PAGE } from '@/lib/constants'
 
 import { BackCtaProps } from './types'
 

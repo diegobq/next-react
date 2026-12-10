@@ -1,16 +1,14 @@
 'use client'
 
-import { createUserWithEmailAndPassword } from 'firebase/auth'
+import { signUpWithEmailAndPassword } from '@shareger/auth/client'
 import { useRouter } from 'next/navigation'
 import { useActionState } from 'react'
 import toast from 'react-hot-toast'
 
+import { createSession } from '@/app/(auth)/actions'
+import { AuthForm } from '@/app/(auth)/components'
 import { ActionResponse } from '@/app/types'
-import { auth } from '@/lib/firebase'
-
-import { createSession } from '../actions'
-import { AuthForm } from '../components'
-import { HOME_PAGE } from '../constants'
+import { HOME_PAGE } from '@/lib/constants'
 
 const initialState: ActionResponse = {
   success: false,
@@ -28,8 +26,8 @@ export default function SignupForm() {
     const email = formData.get('email') as string
     const password = formData.get('password') as string
 
-    return createUserWithEmailAndPassword(auth, email, password)
-      .then(async ({ user }) => createSession(await user.getIdToken()))
+    return signUpWithEmailAndPassword(email, password)
+      .then(({ idToken }) => createSession(idToken))
       .then(({ success }) => {
         if (!success) {
           throw new Error('Signup failed')

@@ -1,11 +1,11 @@
 'use server'
 
+import { getAuthenticatedUserServer } from '@shareger/auth/server'
 import { revalidateTag } from 'next/cache'
 import { redirect } from 'next/navigation'
 
-import { getAuthenticatedUserServer } from '@/app/(auth)/actions/authAction'
-import { TRANSACTION_PAGE } from '@/app/(auth)/constants'
 import { ActionResponse } from '@/app/types'
+import { TRANSACTION_PAGE } from '@/lib/constants'
 import { GET_AVAILABLE_TXS_TAG } from '@/lib/dal/tags'
 import {
   getAvailableTxs,

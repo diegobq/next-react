@@ -3,8 +3,12 @@
 import { usePathname, useRouter } from 'next/navigation'
 import { useCallback } from 'react'
 
-import { DEFAULT_AUTH_PAGE, HOME_PAGE, REDIRECT_PAGE } from '../constants'
-import { encodeRedirectPage } from '../redirectPage'
+import {
+  DEFAULT_AUTH_PAGE,
+  HOME_PAGE,
+  REDIRECT_PAGE,
+} from '../shared/constants'
+import { encodeRedirectPage } from '../shared/redirect'
 
 export function useRedirect() {
   const router = useRouter()

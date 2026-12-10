@@ -124,6 +124,7 @@ const eslintConfig = [
       '.next/',
       'out/', // For Next.js static export output
       'build/', // For Next.js production build output (if not using 'out')
+      'packages/*/dist/', // Built package output (tsup/tsc artifacts)
       // Ignore config files
       'next.config.ts',
     ],

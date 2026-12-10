@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-import { TAG_PAGE } from '@/app/(auth)/constants'
+import { TAG_PAGE } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 
 import { TagCardProps } from './types'

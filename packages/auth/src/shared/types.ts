@@ -1,9 +1,9 @@
-export interface IAuthenticatedUser {
+export interface AuthenticatedUser {
   uid: string
   email?: string
 }
 
-export interface ISessionCookieOptions {
+export interface SessionCookieOptions {
   httpOnly: boolean
   secure: boolean
   path: string

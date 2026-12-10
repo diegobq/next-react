@@ -1,9 +1,8 @@
+import { AuthProvider } from '@shareger/auth/client'
+import { getAuthenticatedUserServer } from '@shareger/auth/server'
+import { DEFAULT_AUTH_PAGE } from '@shareger/auth/shared'
 import { redirect } from 'next/navigation'
 
-import { AuthProvider } from '@/app/(auth)'
-import { getAuthenticatedUserServer } from '@/app/(auth)/actions/authAction'
-
-import { DEFAULT_AUTH_PAGE } from '../(auth)/constants'
 import { Header } from './components'
 
 export default async function HomeLayout({

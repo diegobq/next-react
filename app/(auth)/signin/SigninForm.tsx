@@ -1,21 +1,18 @@
 'use client'
 
-import { signInWithEmailAndPassword } from 'firebase/auth'
+import {
+  isUserDisabledError,
+  signInWithEmailAndPassword,
+} from '@shareger/auth/client'
+import { getSafeRedirectPage, REDIRECT_PAGE } from '@shareger/auth/shared'
 import { useRouter } from 'next/navigation'
 import { useActionState } from 'react'
 import toast from 'react-hot-toast'
 
+import { createSession } from '@/app/(auth)/actions'
+import { AuthForm } from '@/app/(auth)/components'
 import { ActionResponse } from '@/app/types'
-import { auth } from '@/lib/firebase'
-
-import { createSession } from '../actions'
-import { AuthForm } from '../components'
-import {
-  FIREBASE_AUTH_USER_DISABLED,
-  HOME_PAGE,
-  REDIRECT_PAGE,
-} from '../constants'
-import { getSafeRedirectPage } from '../redirectPage'
+import { HOME_PAGE } from '@/lib/constants'
 
 const initialState: ActionResponse = {
   success: false,
@@ -33,10 +30,8 @@ export default function SigninForm() {
     const email = formData.get('email') as string
     const password = formData.get('password') as string
 
-    return signInWithEmailAndPassword(auth, email, password)
-      .then(async ({ user }) => {
-        return createSession(await user.getIdToken())
-      })
+    return signInWithEmailAndPassword(email, password)
+      .then(({ idToken }) => createSession(idToken))
       .then(({ success }) => {
         if (!success) {
           throw new Error('Signin failed')
@@ -54,10 +49,9 @@ export default function SigninForm() {
         }
       })
       .catch((error) => {
-        const message =
-          error.code === FIREBASE_AUTH_USER_DISABLED
-            ? 'Your account is disabled.'
-            : 'Signin failed'
+        const message = isUserDisabledError(error)
+          ? 'Your account is disabled.'
+          : 'Signin failed'
 
         toast.error(message)
         return {

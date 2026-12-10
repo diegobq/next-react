@@ -1,5 +1,5 @@
-import { TAG_PAGE, TRANSACTION_PAGE } from '@/app/(auth)/constants'
 import { Link } from '@/app/components/ui'
+import { TAG_PAGE, TRANSACTION_PAGE } from '@/lib/constants'
 
 import { NavLinksProps } from './types'
 

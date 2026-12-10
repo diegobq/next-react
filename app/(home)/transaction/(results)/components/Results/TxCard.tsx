@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-import { TRANSACTION_PAGE } from '@/app/(auth)/constants'
+import { TRANSACTION_PAGE } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 
 import { months } from '../../../constants'

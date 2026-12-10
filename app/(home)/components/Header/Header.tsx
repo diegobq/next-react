@@ -3,8 +3,8 @@
 import { useState } from 'react'
 
 import { Signout } from '@/app/(auth)/components'
-import { APP_NAME, HOME_PAGE } from '@/app/(auth)/constants'
 import { Link } from '@/app/components/ui'
+import { APP_NAME, HOME_PAGE } from '@/lib/constants'
 
 import CloseIcon from './CloseIcon'
 import HamburgerIcon from './HamburgerIcon'
