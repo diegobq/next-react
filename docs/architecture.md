@@ -169,6 +169,26 @@ env vars, so whichever module initializes first wins and the second becomes a no
 To add a new auth provider (e.g. Auth0, Clerk), implement `AuthAdapter` against that provider
 and wire its client SDK inside `packages/auth/src/client`. The app and its routes do not change.
 
+## Identity model (single `uid`, per-user data)
+
+All authentication methods — email/password, passkeys (WebAuthn), and any future OAuth or
+magic-link providers — converge on **the same Firebase identity (`uid`)**.
+
+- An account is a single Firebase Auth `uid`. Every sign-in method authenticates *that* `uid`;
+  none creates a separate identity.
+- Passkeys are registered against the signed-in account (`webauthn_credentials.uid`), and a
+  passkey sign-in mints a Firebase custom token for the same `uid` → ID token → the same
+  `createSession()` → the same `__session` cookie. So a passkey and a password sign into the exact
+  same account.
+- All app data is **tenant-scoped by `uid`**: transactions and tags store `uid` as a
+  `users/{uid}` reference, and every DAL read/write/delete verifies ownership
+  (`data.uid?.path !== 'users/${uid}'` returns early). List queries filter
+  `where('uid', '==', firestore.doc('users/${uid}'))`.
+
+Consequence: every authentication method is "available per user" — signing in via any method
+yields the same account, the same passkeys, and the same transactions/tags, because they all
+resolve to one `uid`.
+
 ## Design decisions
 
 1. **Single resolution mechanism** — `exports` + `transpilePackages`, no `paths`.

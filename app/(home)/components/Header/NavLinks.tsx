@@ -1,11 +1,12 @@
 import { Link } from '@/app/components/ui'
-import { TAG_PAGE, TRANSACTION_PAGE } from '@/lib/constants'
+import { PASSKEYS_PAGE, TAG_PAGE, TRANSACTION_PAGE } from '@/lib/constants'
 
 import { NavLinksProps } from './types'
 
 const navLinks = [
   { href: TAG_PAGE, label: 'Tags' },
   { href: TRANSACTION_PAGE, label: 'Transactions' },
+  { href: PASSKEYS_PAGE, label: 'Passkeys' },
 ]
 
 export default function NavLinks(props: NavLinksProps) {

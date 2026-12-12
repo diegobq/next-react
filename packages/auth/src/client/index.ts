@@ -1,6 +1,7 @@
 export { AuthProvider, useAuth } from './AuthProvider'
 export {
   isUserDisabledError,
+  signInWithCustomToken,
   signInWithEmailAndPassword,
   signOutUser,
   signUpWithEmailAndPassword,

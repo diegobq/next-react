@@ -5,6 +5,7 @@ import {
   createUserWithEmailAndPassword as fbCreateUser,
   getAuth,
   onAuthStateChanged as fbOnAuthStateChanged,
+  signInWithCustomToken as fbSignInWithCustomToken,
   signInWithEmailAndPassword as fbSignIn,
   signOut as fbSignOut,
 } from 'firebase/auth'
@@ -42,6 +43,14 @@ export async function signUpWithEmailAndPassword(
 
 export async function signOutUser(): Promise<void> {
   await fbSignOut(firebaseAuth)
+}
+
+export async function signInWithCustomToken(
+  customToken: string
+): Promise<{ uid: string; email?: string; idToken: string }> {
+  const { user } = await fbSignInWithCustomToken(firebaseAuth, customToken)
+  const idToken = await user.getIdToken()
+  return { uid: user.uid, email: user.email ?? undefined, idToken }
 }
 
 export const isUserDisabledError = (error: unknown): boolean =>

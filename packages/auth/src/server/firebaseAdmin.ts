@@ -16,3 +16,6 @@ if (!getApps().length) {
 }
 
 export const adminAuth = getAuth()
+
+export const createCustomToken = (uid: string) =>
+  adminAuth.createCustomToken(uid)
