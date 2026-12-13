@@ -6,9 +6,11 @@ import type { Metadata } from 'next'
 import { ReactNode } from 'react'
 import { Toaster } from 'react-hot-toast'
 
+import { APP_NAME } from '@/lib/constants'
+
 export const metadata: Metadata = {
-  title: 'Authentication',
-  description: 'Next - React',
+  title: APP_NAME,
+  description: 'Track your assets in one place',
 }
 
 export default async function RootLayout({
