@@ -1,2 +1,9 @@
 packages:
   - packages/*
+
+catalog:
+  firebase: ^13.4.0
+  firebase-admin: ^14.5.1
+  next: ^16.5.1
+  react: ^19.3.1
+  react-dom: ^19.3.1
